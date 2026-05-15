@@ -1,0 +1,14 @@
+displayName: Asistente de Correo
+schemaName: asistente_de_correo
+accessControlPolicy: ChatbotReaders
+authenticationMode: Integrated
+authenticationTrigger: Always
+configuration:
+  aISettings:
+    useModelKnowledge: true
+    isSemanticSearchEnabled: true
+    optInUseLatestModels: false
+
+publishedOn: 2026-05-15T11:40:21.0000000Z
+template: default-2.1.0
+language: 1033

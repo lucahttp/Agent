@@ -1,0 +1,47 @@
+mcs.metadata:
+  componentName: ResumirBandeja
+  description: Daily summary of all email accounts
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: ResumirBandeja
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - resumen del correo
+      - sumarizame la bandeja
+      - que esta pasando
+      - resumen de correos
+      - daily digest
+      - que hay de nuevo
+      - resumen emails
+      - bandeja de entrada
+      - resumen
+
+  actions:
+    - kind: SendActivity
+      id: sendMessage_resumen1
+      activity:
+        text:
+          - Generando resumen de todas tus bandejas de entrada...
+        speak:
+          - Generando el resumen de tus correos
+
+    - kind: Question
+      id: pregunta_periodo
+      alwaysPrompt: true
+      variable: Topic.PeriodoResumen
+      prompt: "¿De qué período querés el resumen? (hoy/semana/mes)"
+      entity: StringPrebuiltEntity
+
+    - kind: SendActivity
+      id: sendMessage_resumen2
+      activity:
+        text:
+          - "Resumen {Topic.PeriodoResumen} generado."
+        speak:
+          - "Resumen {Topic.PeriodoResumen} generado."
+
+    - kind: EndDialog
+      id: end_resumen

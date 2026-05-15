@@ -1,0 +1,77 @@
+﻿kind: Agent
+version: 1.0.0
+runtimeReferences:
+  connectionReferences:
+    - id: office365-outlook
+      kind: Connection
+      connectionRef: /connections/office365-outlook
+      displayName: Outlook Personal
+    - id: gmail
+      kind: Connection
+      connectionRef: /connections/gmail
+      displayName: Gmail Personal
+    - id: yahoo-mail
+      kind: Connection
+      connectionRef: /connections/yahoo-mail
+      displayName: Yahoo
+    - id: office365-exchange
+      kind: Connection
+      connectionRef: /connections/office365-exchange
+      displayName: Outlook Empresarial
+  workflowReferences:
+    - workflowId: outlook-personal-inbox
+      connectionRef: office365-outlook
+      operationId: GetEmails
+    - workflowId: gmail-personal-inbox
+      connectionRef: gmail
+      operationId: GetEmails
+    - workflowId: yahoo-inbox
+      connectionRef: yahoo-mail
+      operationId: GetEmails
+    - workflowId: exchange-inbox
+      connectionRef: office365-exchange
+      operationId: GetEmails
+    - workflowId: create-spam-rule
+      connectionRef: office365-outlook
+      operationId: CreateRule
+    - workflowId: create-gmail-filter
+      connectionRef: gmail
+      operationId: CreateFilter
+    - workflowId: create-yahoo-rule
+      connectionRef: yahoo-mail
+      operationId: CreateRule
+    - workflowId: search-invoices
+      connectionRef: office365-outlook
+      operationId: SearchEmails
+    - workflowId: classify-invoices
+      connectionRef: office365-outlook
+      operationId: CustomApi
+    - workflowId: inbox-daily-digest
+      connectionRef: office365-outlook
+      operationId: CustomApi
+    - workflowId: send-email
+      connectionRef: office365-outlook
+      operationId: SendEmail
+topics:
+  - $ref: ./topics/Greeting.mcs.yml
+  - $ref: ./topics/ConversationStart.mcs.yml
+  - $ref: ./topics/VerificarBandeja.mcs.yml
+  - $ref: ./topics/CrearReglaSpam.mcs.yml
+  - $ref: ./topics/RastrearFacturas.mcs.yml
+  - $ref: ./topics/ResumirBandeja.mcs.yml
+  - $ref: ./topics/EnviarCorreo.mcs.yml
+  - $ref: ./topics/Goodbye.mcs.yml
+  - $ref: ./topics/Escalate.mcs.yml
+  - $ref: ./topics/ThankYou.mcs.yml
+  - $ref: ./topics/ResetConversation.mcs.yml
+  - $ref: ./topics/StartOver.mcs.yml
+  - $ref: ./topics/EndofConversation.mcs.yml
+  - $ref: ./topics/OnError.mcs.yml
+  - $ref: ./topics/Fallback.mcs.yml
+  - $ref: ./topics/MultipleTopicsMatched.mcs.yml
+  - $ref: ./topics/Search.mcs.yml
+  - $ref: ./topics/Signin.mcs.yml
+metadata:
+  msfsi_version: 2.1.0
+  generatedFrom: CopilotStudio
+  generationDate: 2026-05-15

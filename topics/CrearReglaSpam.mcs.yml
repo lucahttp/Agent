@@ -1,0 +1,48 @@
+mcs.metadata:
+  componentName: CrearReglaSpam
+  description: Create spam rules to block senders and filter spam
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: CrearReglaSpam
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - hay spam
+      - limpiar spam
+      - crear regla anti-spam
+      - bloquear remitente
+      - marcar como spam
+      - regla de spam
+      - crear regla spam
+      - bloquear email
+      - filtrar spam
+      - se fue a spam
+      - no es spam
+
+  actions:
+    - kind: Question
+      id: pregunta_accion
+      alwaysPrompt: true
+      variable: Topic.AccionSpam
+      prompt: "¿Qué querés hacer? (bloquear/filtro/no_spam/ver)"
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: pregunta_remitente
+      alwaysPrompt: true
+      variable: Topic.EmailRemitente
+      prompt: "¿Cuál es el email del remitente que querés bloquear?"
+      entity: EMailPrebuiltEntity
+
+    - kind: SendActivity
+      id: sendMessage_crear_regla
+      activity:
+        text:
+          - "Creando regla para bloquear {Topic.EmailRemitente}..."
+        speak:
+          - "Creando la regla para bloquear {Topic.EmailRemitente}"
+
+    - kind: EndDialog
+      id: end_regla

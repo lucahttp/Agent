@@ -1,0 +1,61 @@
+mcs.metadata:
+  componentName: VerificarBandeja
+  description: Check emails from all connected accounts (Outlook, Gmail, Yahoo, Exchange)
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: VerificarBandeja
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - chequeame el correo
+      - revisame los mails
+      - hay algo nuevo
+      - que correos tengo
+      - revisar bandeja
+      - ver mis emails
+      - ver correos
+      - revisar email
+      - revisar mails
+      - tengo mensajes
+      - hay correos
+      - revisar inbox
+      - inbox
+      - emails
+      - correo
+      - mails
+
+  actions:
+    - kind: SendActivity
+      id: sendMessage_verificar1
+      activity:
+        text:
+          - Voy a revisar tus cuentas de correo...
+        speak:
+          - Voy a revisar tus cuentas de correo
+
+    - kind: Question
+      id: pregunta_cuenta
+      alwaysPrompt: true
+      variable: Topic.CuentaEmail
+      prompt: "¿De cuál cuenta querés revisar? (outlook_personal/gmail/yahoo/outlook_work)"
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: pregunta_resumen
+      alwaysPrompt: true
+      variable: Topic.QuiereResumen
+      prompt: "¿Querés que te dé un resumen de los emails no leídos o buscás algo específico?"
+      entity: BooleanPrebuiltEntity
+
+    - kind: SendActivity
+      id: sendMessage_verificar2
+      activity:
+        text:
+          - "Revisando {Topic.CuentaEmail}."
+        speak:
+          - "Revisando {Topic.CuentaEmail}."
+
+    - kind: EndDialog
+      id: end_verificar

@@ -1,0 +1,54 @@
+mcs.metadata:
+  componentName: RastrearFacturas
+  description: Track invoice status - paid or pending
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: RastrearFacturas
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - que facturas tengo pendientes
+      - estan pagas las facturas
+      - rastrear facturas
+      - estado de facturas
+      - facturas
+      - facturas pendientes
+      - facturas pagas
+      - invoice
+      - invoice status
+
+  actions:
+    - kind: SendActivity
+      id: sendMessage_facturas1
+      activity:
+        text:
+          - Buscando tus facturas...
+        speak:
+          - Buscando tus facturas
+
+    - kind: Question
+      id: pregunta_tipo
+      alwaysPrompt: true
+      variable: Topic.TipoFactura
+      prompt: "¿Querés ver facturas pendientes o pagas?"
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: pregunta_proveedor
+      alwaysPrompt: true
+      variable: Topic.Proveedor
+      prompt: "¿De algún proveedor en específico?"
+      entity: StringPrebuiltEntity
+
+    - kind: SendActivity
+      id: sendMessage_facturas2
+      activity:
+        text:
+          - "Buscando facturas {Topic.TipoFactura} de {Topic.Proveedor}."
+        speak:
+          - "Buscando facturas {Topic.TipoFactura}"
+
+    - kind: EndDialog
+      id: end_facturas

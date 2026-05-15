@@ -1,0 +1,61 @@
+mcs.metadata:
+  componentName: EnviarCorreo
+  description: Compose and send emails from any connected account
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: EnviarCorreo
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - enviar correo
+      - mandame un email
+      - redactar email
+      - escribir correo
+      - enviar email
+      - nuevo correo
+      - enviar mail
+      - mandar mail
+      - compose email
+      - send email
+
+  actions:
+    - kind: Question
+      id: pregunta_cuenta
+      alwaysPrompt: true
+      variable: Topic.CuentaEnvio
+      prompt: "¿Desde qué cuenta querés enviar? (outlook_personal/gmail/yahoo/outlook_work)"
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: pregunta_para
+      alwaysPrompt: true
+      variable: Topic.EmailDestinatario
+      prompt: "¿A quién se lo envío?"
+      entity: EMailPrebuiltEntity
+
+    - kind: Question
+      id: pregunta_asunto
+      alwaysPrompt: true
+      variable: Topic.AsuntoEmail
+      prompt: "¿Cuál es el asunto?"
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: pregunta_mensaje
+      alwaysPrompt: true
+      variable: Topic.MensajeEmail
+      prompt: "¿Qué querés que diga el mensaje?"
+      entity: StringPrebuiltEntity
+
+    - kind: SendActivity
+      id: sendMessage_enviado
+      activity:
+        text:
+          - "Email listo para enviar desde {Topic.CuentaEnvio} a {Topic.EmailDestinatario}"
+        speak:
+          - "Email listo para enviar"
+
+    - kind: EndDialog
+      id: end_enviar
